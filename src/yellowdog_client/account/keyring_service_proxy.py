@@ -40,6 +40,9 @@ class KeyringServiceProxy:
         request = GrantApplicationAccessRequest(applicationApiKey=application_api_key)
         return self._proxy.put(Keyring, request, "%s/access/applications/%s" % (keyring_name, application_id))
 
+    def revoke_application_access_to_keyring(self, keyring_name: str, application_id: str) -> Keyring:
+        return self._proxy.delete("%s/access/applications/%s" % (keyring_name, application_id), Keyring)
+
     def put_credential(self, keyring_name: str, credential: Credential) -> Keyring:
         return self._proxy.put(Keyring, credential, "%s/credentials" % keyring_name)
 

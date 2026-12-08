@@ -53,6 +53,9 @@ class KeyringClientImpl(KeyringClient):
     def grant_application_access_to_keyring(self, keyring_name: str, application_id: str, application_api_key: ApiKey) -> Keyring:
         return self.__service_proxy.grant_application_access_to_keyring(keyring_name, application_id, application_api_key)
 
+    def revoke_application_access_to_keyring(self, keyring_name: str, application_id: str) -> Keyring:
+        return self.__service_proxy.revoke_application_access_to_keyring(keyring_name, application_id)
+
     def put_credential(self, keyring: Keyring, credential: Credential) -> Keyring:
         name = check.not_none(keyring.name, "keyring.name")
         return self.put_credential_by_name(name, credential)

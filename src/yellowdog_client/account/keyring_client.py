@@ -57,6 +57,10 @@ class KeyringClient(ABC, Closeable):
         pass
 
     @abstractmethod
+    def revoke_application_access_to_keyring(self, keyring_name: str, application_id: str) -> Keyring:
+        pass
+
+    @abstractmethod
     def put_credential(self, keyring: Keyring, credential: Credential) -> Keyring:
         pass
 
