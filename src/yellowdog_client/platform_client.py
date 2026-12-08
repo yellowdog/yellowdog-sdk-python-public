@@ -171,7 +171,7 @@ class PlatformClient(Closeable):
         keyring_client = KeyringClientImpl(KeyringServiceProxy(proxy.append_base_url(account_url)))
         compute_client = ComputeClientImpl(ComputeServiceProxy(proxy.append_base_url(compute_url)))
         images_client = ImagesClientImpl(ImagesServiceProxy(proxy.append_base_url(images_url)))
-        namespaces_client = NamespacesClientImpl(NamespacesServiceProxy(proxy.append_base_url(scheduler_url)))
+        namespaces_client = NamespacesClientImpl(NamespacesServiceProxy(proxy.append_base_url(account_url)))
         work_client = WorkClientImpl(WorkServiceProxy(work_proxy.append_base_url(scheduler_url)))
         worker_pool_client = WorkerPoolClientImpl(WorkerPoolServiceProxy(proxy.append_base_url(scheduler_url)))
         allowances_client = AllowancesClientImpl(AllowancesServiceProxy(proxy.append_base_url(usage_url)))
