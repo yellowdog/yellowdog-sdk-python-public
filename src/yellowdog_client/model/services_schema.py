@@ -78,9 +78,9 @@ class ServicesSchema:
     requestTimeout: Optional[timedelta] = timedelta(seconds=90)
     """
     The maximum time to wait for a response from a YellowDog Platform service. A request fails if the service does
-    not start to respond within this time. Depending on the SDK, it can also fail if the rest of the response is slow
-    to arrive. Subscriptions to updates are not subject to this timeout. Defaults to :attr:`DEFAULT_REQUEST_TIMEOUT`.
-    Set to ``None`` to disable the request timeout.
+    not start to respond within this time. Depending on the SDK and the runtime it runs on, it can also fail if the
+    rest of the response is slow to arrive. Subscriptions to updates are not subject to this timeout. Defaults to
+    :attr:`DEFAULT_REQUEST_TIMEOUT`. Set to ``None`` to disable the request timeout.
     """
 
 
