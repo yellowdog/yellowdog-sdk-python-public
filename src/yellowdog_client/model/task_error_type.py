@@ -6,7 +6,24 @@ from typing import ClassVar
 
 @dataclass
 class TaskErrorType:
+    NODE_LOST: ClassVar[str] = "NODE_LOST"
+    """
+    The node running the :class:`Task` was lost without a preemption warning, e.g. it was terminated, became
+    unreachable, or was preempted on a provider whose preemption warnings the agent cannot detect.
+    """
+
+    NODE_PREEMPTED: ClassVar[str] = "NODE_PREEMPTED"
+    """
+    The node running the :class:`Task` was lost after its agent received a preemption warning. Only raised where the
+    agent can detect preemption warnings from the provider. Elsewhere, a preempted node raises :attr:`NODE_LOST`.
+    """
+
     ALLOCATION_LOST: ClassVar[str] = "ALLOCATION_LOST"
+    """
+    .. deprecated:: (unknown)
+        Use :attr:`NODE_LOST` and :attr:`NODE_PREEMPTED` instead
+    """
+
     RESOURCE_REQUEST_FAILED: ClassVar[str] = "RESOURCE_REQUEST_FAILED"
     TIMED_OUT: ClassVar[str] = "TIMED_OUT"
     UNABLE_START_PROCESS: ClassVar[str] = "UNABLE_START_PROCESS"

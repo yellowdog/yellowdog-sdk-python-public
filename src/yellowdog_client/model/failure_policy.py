@@ -42,7 +42,7 @@ def failure(resubmit: List[ResubmissionDestination]) -> FailurePolicy:
     .. code-block:: python
         oom = TaskErrorSelector(processExitCodes=includes([ 137 ]))
         non_zero_exit_code = TaskErrorSelector(errorTypes=includes([ TaskErrorType.PROCESS_NON_ZERO_EXIT ]))
-        preempted = TaskErrorSelector(errorTypes=includes([ TaskErrorType.ALLOCATION_LOST ]))
+        preempted = TaskErrorSelector(errorTypes=includes([ TaskErrorType.NODE_PREEMPTED ]))
 
         failure(resubmit=[
             destination(when=includes([oom]), toTaskGroup="high-mem-task-group"),

@@ -48,7 +48,7 @@ def retry(*, max: int, when: Optional[Selection[TaskErrorSelector]] = None) -> R
     If no destination matches, the task will enter the failed state as normal.
     .. code-block:: python
         oom = TaskErrorSelector(processExitCodes=includes([ 137 ]))
-        preempted = TaskErrorSelector(errorTypes=includes([ TaskErrorType.ALLOCATION_LOST ]))
+        preempted = TaskErrorSelector(errorTypes=includes([ TaskErrorType.NODE_PREEMPTED ]))
         retry(max=1, when=includes([oom, preempted]))
 
     **Retry using excludes**
