@@ -190,7 +190,6 @@ from .measurement_aggregate import MeasurementAggregate
 from .measurement_search import MeasurementSearch
 from .measurement_search_validator import MeasurementSearchValidator
 from .metadata_filter import MetadataFilter
-from .model_exception import ModelException
 from .named import Named
 from .namespace import Namespace
 from .namespace_autoscaling_capacity_response import NamespaceAutoscalingCapacityResponse
@@ -511,7 +510,6 @@ __all__ = [
     "MeasurementSearch",
     "MeasurementSearchValidator",
     "MetadataFilter",
-    "ModelException",
     "Named",
     "Namespace",
     "NamespaceAutoscalingCapacityResponse",
